@@ -1,0 +1,6 @@
+services:
+  - type: web
+    runtime: static
+    name: synthetic-pharma-mfg
+    buildCommand: echo "static"
+    staticPublishPath: ./site
