@@ -3,7 +3,8 @@
 > A causal simulator of tablet manufacturing that writes the records a real plant would, with the root cause of every deviation kept as a hidden answer key, so an AI investigator can be scored exactly.
 
 **Live page:** https://synthetic-pharma-mfg.onrender.com · **Interactive demo:** https://synthetic-pharma-mfg.onrender.com/demo.html  
-**Guidebook:** [docs/GUIDEBOOK.md](docs/GUIDEBOOK.md) · **Parameter sources:** [docs/PARAMETERS.md](docs/PARAMETERS.md)  
+**Project guide (use case, what's built, every module):** [docs/PROJECT_GUIDE.md](docs/PROJECT_GUIDE.md)  
+**Design plan:** [docs/GUIDEBOOK.md](docs/GUIDEBOOK.md) · **Parameter sources:** [docs/PARAMETERS.md](docs/PARAMETERS.md)  
 **Status:** MVP done (simulator, 10 fault types, 50-case benchmark, two baseline investigators). Next: an LLM investigator agent.
 
 ## Results
