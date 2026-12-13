@@ -1,0 +1,42 @@
+{
+ "F01": {
+  "detected": 1.0,
+  "false_alarms_before_onset": 0
+ },
+ "F02": {
+  "detected": 1.0,
+  "false_alarms_before_onset": 0
+ },
+ "F03": {
+  "detected": 0.95,
+  "false_alarms_before_onset": 0
+ },
+ "F04": {
+  "detected": 0.9,
+  "false_alarms_before_onset": 0
+ },
+ "F05": {
+  "detected": 1.0,
+  "false_alarms_before_onset": 0
+ },
+ "F06": {
+  "detected": 1.0,
+  "false_alarms_before_onset": 0
+ },
+ "F07": {
+  "detected": 1.0,
+  "false_alarms_before_onset": 0
+ },
+ "F08": {
+  "detected": 1.0,
+  "false_alarms_before_onset": 0
+ },
+ "F09": {
+  "detected": 1.0,
+  "false_alarms_before_onset": 0
+ },
+ "F10": {
+  "detected": 1.0,
+  "false_alarms_before_onset": 0
+ }
+}

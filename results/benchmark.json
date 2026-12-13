@@ -1,0 +1,1113 @@
+{
+ "n_scenarios": 50,
+ "undetected_skipped": {
+  "F01": 0,
+  "F02": 0,
+  "F03": 0,
+  "F04": 0,
+  "F05": 0,
+  "F06": 0,
+  "F07": 0,
+  "F08": 0,
+  "F09": 0,
+  "F10": 0
+ },
+ "rule_based": {
+  "cause_ok": [
+   0.98,
+   0.94,
+   1.0
+  ],
+  "entity_ok": [
+   0.98,
+   0.94,
+   1.0
+  ],
+  "onset_ok": [
+   0.92,
+   0.84,
+   0.98
+  ],
+  "evidence_ok": [
+   0.98,
+   0.94,
+   1.0
+  ],
+  "by_fault": {
+   "F01": 1.0,
+   "F02": 1.0,
+   "F03": 1.0,
+   "F04": 1.0,
+   "F05": 1.0,
+   "F06": 1.0,
+   "F07": 0.8,
+   "F08": 1.0,
+   "F09": 1.0,
+   "F10": 1.0
+  },
+  "cause_by_fault": {
+   "F01": 1.0,
+   "F02": 1.0,
+   "F03": 1.0,
+   "F04": 1.0,
+   "F05": 1.0,
+   "F06": 1.0,
+   "F07": 0.8,
+   "F08": 1.0,
+   "F09": 1.0,
+   "F10": 1.0
+  }
+ },
+ "naive": {
+  "cause_ok": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "entity_ok": [
+   0.46,
+   0.32,
+   0.6
+  ],
+  "onset_ok": [
+   0.92,
+   0.84,
+   0.98
+  ],
+  "evidence_ok": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "by_fault": {
+   "F01": 0.4,
+   "F02": 1.0,
+   "F03": 1.0,
+   "F04": 1.0,
+   "F05": 0.2,
+   "F06": 0.2,
+   "F07": 0.0,
+   "F08": 0.0,
+   "F09": 0.0,
+   "F10": 0.8
+  },
+  "cause_by_fault": {
+   "F01": 0.0,
+   "F02": 0.0,
+   "F03": 0.0,
+   "F04": 0.0,
+   "F05": 0.0,
+   "F06": 0.0,
+   "F07": 0.0,
+   "F08": 0.0,
+   "F09": 0.0,
+   "F10": 0.0
+  }
+ },
+ "rows": {
+  "rule_based": [
+   {
+    "id": "S-F01-100",
+    "fault": "F01",
+    "pred": "F01",
+    "pred_entity": "BAL-01",
+    "cause_ok": true,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "S-F01-101",
+    "fault": "F01",
+    "pred": "F01",
+    "pred_entity": "BAL-01",
+    "cause_ok": true,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "S-F01-102",
+    "fault": "F01",
+    "pred": "F01",
+    "pred_entity": "BAL-01",
+    "cause_ok": true,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "S-F01-103",
+    "fault": "F01",
+    "pred": "F01",
+    "pred_entity": "BAL-01",
+    "cause_ok": true,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "S-F01-104",
+    "fault": "F01",
+    "pred": "F01",
+    "pred_entity": "BAL-01",
+    "cause_ok": true,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "S-F02-1100",
+    "fault": "F02",
+    "pred": "F02",
+    "pred_entity": "API-59202",
+    "cause_ok": true,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "S-F02-1101",
+    "fault": "F02",
+    "pred": "F02",
+    "pred_entity": "API-58802",
+    "cause_ok": true,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "S-F02-1102",
+    "fault": "F02",
+    "pred": "F02",
+    "pred_entity": "API-59202",
+    "cause_ok": true,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "S-F02-1103",
+    "fault": "F02",
+    "pred": "F02",
+    "pred_entity": "API-58802",
+    "cause_ok": true,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "S-F02-1104",
+    "fault": "F02",
+    "pred": "F02",
+    "pred_entity": "API-59202",
+    "cause_ok": true,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "S-F03-2100",
+    "fault": "F03",
+    "pred": "F03",
+    "pred_entity": "API-00902",
+    "cause_ok": true,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "S-F03-2101",
+    "fault": "F03",
+    "pred": "F03",
+    "pred_entity": "API-00302",
+    "cause_ok": true,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "S-F03-2102",
+    "fault": "F03",
+    "pred": "F03",
+    "pred_entity": "API-00302",
+    "cause_ok": true,
+    "entity_ok": true,
+    "onset_ok": false,
+    "evidence_ok": true
+   },
+   {
+    "id": "S-F03-2103",
+    "fault": "F03",
+    "pred": "F03",
+    "pred_entity": "API-00902",
+    "cause_ok": true,
+    "entity_ok": true,
+    "onset_ok": false,
+    "evidence_ok": true
+   },
+   {
+    "id": "S-F03-2104",
+    "fault": "F03",
+    "pred": "F03",
+    "pred_entity": "API-00902",
+    "cause_ok": true,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "S-F04-3100",
+    "fault": "F04",
+    "pred": "F04",
+    "pred_entity": "OP-31",
+    "cause_ok": true,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "S-F04-3101",
+    "fault": "F04",
+    "pred": "F04",
+    "pred_entity": "OP-31",
+    "cause_ok": true,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "S-F04-3102",
+    "fault": "F04",
+    "pred": "F04",
+    "pred_entity": "OP-31",
+    "cause_ok": true,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "S-F04-3103",
+    "fault": "F04",
+    "pred": "F04",
+    "pred_entity": "OP-31",
+    "cause_ok": true,
+    "entity_ok": true,
+    "onset_ok": false,
+    "evidence_ok": true
+   },
+   {
+    "id": "S-F04-3104",
+    "fault": "F04",
+    "pred": "F04",
+    "pred_entity": "OP-31",
+    "cause_ok": true,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "S-F05-4100",
+    "fault": "F05",
+    "pred": "F05",
+    "pred_entity": "FBD-01",
+    "cause_ok": true,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "S-F05-4101",
+    "fault": "F05",
+    "pred": "F05",
+    "pred_entity": "FBD-01",
+    "cause_ok": true,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "S-F05-4102",
+    "fault": "F05",
+    "pred": "F05",
+    "pred_entity": "FBD-01",
+    "cause_ok": true,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "S-F05-4103",
+    "fault": "F05",
+    "pred": "F05",
+    "pred_entity": "FBD-01",
+    "cause_ok": true,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "S-F05-4104",
+    "fault": "F05",
+    "pred": "F05",
+    "pred_entity": "FBD-01",
+    "cause_ok": true,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "S-F06-5100",
+    "fault": "F06",
+    "pred": "F06",
+    "pred_entity": "PMP-G1",
+    "cause_ok": true,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "S-F06-5101",
+    "fault": "F06",
+    "pred": "F06",
+    "pred_entity": "PMP-G1",
+    "cause_ok": true,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "S-F06-5102",
+    "fault": "F06",
+    "pred": "F06",
+    "pred_entity": "PMP-G1",
+    "cause_ok": true,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "S-F06-5103",
+    "fault": "F06",
+    "pred": "F06",
+    "pred_entity": "PMP-G1",
+    "cause_ok": true,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "S-F06-5104",
+    "fault": "F06",
+    "pred": "F06",
+    "pred_entity": "PMP-G1",
+    "cause_ok": true,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "S-F07-6100",
+    "fault": "F07",
+    "pred": "F07",
+    "pred_entity": "PRS-01",
+    "cause_ok": true,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "S-F07-6101",
+    "fault": "F07",
+    "pred": null,
+    "pred_entity": null,
+    "cause_ok": false,
+    "entity_ok": false,
+    "onset_ok": false,
+    "evidence_ok": false
+   },
+   {
+    "id": "S-F07-6102",
+    "fault": "F07",
+    "pred": "F07",
+    "pred_entity": "PRS-01",
+    "cause_ok": true,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "S-F07-6103",
+    "fault": "F07",
+    "pred": "F07",
+    "pred_entity": "PRS-01",
+    "cause_ok": true,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "S-F07-6104",
+    "fault": "F07",
+    "pred": "F07",
+    "pred_entity": "PRS-01",
+    "cause_ok": true,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "S-F08-7100",
+    "fault": "F08",
+    "pred": "F08",
+    "pred_entity": "PRS-01",
+    "cause_ok": true,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "S-F08-7101",
+    "fault": "F08",
+    "pred": "F08",
+    "pred_entity": "PRS-01",
+    "cause_ok": true,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "S-F08-7102",
+    "fault": "F08",
+    "pred": "F08",
+    "pred_entity": "PRS-01",
+    "cause_ok": true,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "S-F08-7103",
+    "fault": "F08",
+    "pred": "F08",
+    "pred_entity": "PRS-01",
+    "cause_ok": true,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "S-F08-7104",
+    "fault": "F08",
+    "pred": "F08",
+    "pred_entity": "PRS-01",
+    "cause_ok": true,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "S-F09-8100",
+    "fault": "F09",
+    "pred": "F09",
+    "pred_entity": "PMP-C1",
+    "cause_ok": true,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "S-F09-8101",
+    "fault": "F09",
+    "pred": "F09",
+    "pred_entity": "PMP-C1",
+    "cause_ok": true,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "S-F09-8102",
+    "fault": "F09",
+    "pred": "F09",
+    "pred_entity": "PMP-C1",
+    "cause_ok": true,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "S-F09-8103",
+    "fault": "F09",
+    "pred": "F09",
+    "pred_entity": "PMP-C1",
+    "cause_ok": true,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "S-F09-8104",
+    "fault": "F09",
+    "pred": "F09",
+    "pred_entity": "PMP-C1",
+    "cause_ok": true,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "S-F10-9100",
+    "fault": "F10",
+    "pred": "F10",
+    "pred_entity": "MCC-01002",
+    "cause_ok": true,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "S-F10-9101",
+    "fault": "F10",
+    "pred": "F10",
+    "pred_entity": "MCC-00802",
+    "cause_ok": true,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "S-F10-9102",
+    "fault": "F10",
+    "pred": "F10",
+    "pred_entity": "MCC-01002",
+    "cause_ok": true,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "S-F10-9103",
+    "fault": "F10",
+    "pred": "F10",
+    "pred_entity": "MCC-01202",
+    "cause_ok": true,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "S-F10-9104",
+    "fault": "F10",
+    "pred": "F10",
+    "pred_entity": "MCC-00802",
+    "cause_ok": true,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": true
+   }
+  ],
+  "naive": [
+   {
+    "id": "S-F01-100",
+    "fault": "F01",
+    "pred": null,
+    "pred_entity": "BIN-00502",
+    "cause_ok": false,
+    "entity_ok": false,
+    "onset_ok": true,
+    "evidence_ok": false
+   },
+   {
+    "id": "S-F01-101",
+    "fault": "F01",
+    "pred": null,
+    "pred_entity": "OP-31",
+    "cause_ok": false,
+    "entity_ok": false,
+    "onset_ok": true,
+    "evidence_ok": false
+   },
+   {
+    "id": "S-F01-102",
+    "fault": "F01",
+    "pred": null,
+    "pred_entity": "BAL-01",
+    "cause_ok": false,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": false
+   },
+   {
+    "id": "S-F01-103",
+    "fault": "F01",
+    "pred": null,
+    "pred_entity": "BIN-00102",
+    "cause_ok": false,
+    "entity_ok": false,
+    "onset_ok": true,
+    "evidence_ok": false
+   },
+   {
+    "id": "S-F01-104",
+    "fault": "F01",
+    "pred": null,
+    "pred_entity": "BAL-01",
+    "cause_ok": false,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": false
+   },
+   {
+    "id": "S-F02-1100",
+    "fault": "F02",
+    "pred": null,
+    "pred_entity": "API-59202",
+    "cause_ok": false,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": false
+   },
+   {
+    "id": "S-F02-1101",
+    "fault": "F02",
+    "pred": null,
+    "pred_entity": "API-58802",
+    "cause_ok": false,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": false
+   },
+   {
+    "id": "S-F02-1102",
+    "fault": "F02",
+    "pred": null,
+    "pred_entity": "API-59202",
+    "cause_ok": false,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": false
+   },
+   {
+    "id": "S-F02-1103",
+    "fault": "F02",
+    "pred": null,
+    "pred_entity": "API-58802",
+    "cause_ok": false,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": false
+   },
+   {
+    "id": "S-F02-1104",
+    "fault": "F02",
+    "pred": null,
+    "pred_entity": "API-59202",
+    "cause_ok": false,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": false
+   },
+   {
+    "id": "S-F03-2100",
+    "fault": "F03",
+    "pred": null,
+    "pred_entity": "API-00902",
+    "cause_ok": false,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": false
+   },
+   {
+    "id": "S-F03-2101",
+    "fault": "F03",
+    "pred": null,
+    "pred_entity": "API-00302",
+    "cause_ok": false,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": false
+   },
+   {
+    "id": "S-F03-2102",
+    "fault": "F03",
+    "pred": null,
+    "pred_entity": "API-00302",
+    "cause_ok": false,
+    "entity_ok": true,
+    "onset_ok": false,
+    "evidence_ok": false
+   },
+   {
+    "id": "S-F03-2103",
+    "fault": "F03",
+    "pred": null,
+    "pred_entity": "API-00902",
+    "cause_ok": false,
+    "entity_ok": true,
+    "onset_ok": false,
+    "evidence_ok": false
+   },
+   {
+    "id": "S-F03-2104",
+    "fault": "F03",
+    "pred": null,
+    "pred_entity": "API-00902",
+    "cause_ok": false,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": false
+   },
+   {
+    "id": "S-F04-3100",
+    "fault": "F04",
+    "pred": null,
+    "pred_entity": "OP-31",
+    "cause_ok": false,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": false
+   },
+   {
+    "id": "S-F04-3101",
+    "fault": "F04",
+    "pred": null,
+    "pred_entity": "OP-31",
+    "cause_ok": false,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": false
+   },
+   {
+    "id": "S-F04-3102",
+    "fault": "F04",
+    "pred": null,
+    "pred_entity": "OP-31",
+    "cause_ok": false,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": false
+   },
+   {
+    "id": "S-F04-3103",
+    "fault": "F04",
+    "pred": null,
+    "pred_entity": "OP-31",
+    "cause_ok": false,
+    "entity_ok": true,
+    "onset_ok": false,
+    "evidence_ok": false
+   },
+   {
+    "id": "S-F04-3104",
+    "fault": "F04",
+    "pred": null,
+    "pred_entity": "OP-31",
+    "cause_ok": false,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": false
+   },
+   {
+    "id": "S-F05-4100",
+    "fault": "F05",
+    "pred": null,
+    "pred_entity": "BIN-01102",
+    "cause_ok": false,
+    "entity_ok": false,
+    "onset_ok": true,
+    "evidence_ok": false
+   },
+   {
+    "id": "S-F05-4101",
+    "fault": "F05",
+    "pred": null,
+    "pred_entity": "BAL-01",
+    "cause_ok": false,
+    "entity_ok": false,
+    "onset_ok": true,
+    "evidence_ok": false
+   },
+   {
+    "id": "S-F05-4102",
+    "fault": "F05",
+    "pred": null,
+    "pred_entity": "FBD-01",
+    "cause_ok": false,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": false
+   },
+   {
+    "id": "S-F05-4103",
+    "fault": "F05",
+    "pred": null,
+    "pred_entity": "OP-31",
+    "cause_ok": false,
+    "entity_ok": false,
+    "onset_ok": true,
+    "evidence_ok": false
+   },
+   {
+    "id": "S-F05-4104",
+    "fault": "F05",
+    "pred": null,
+    "pred_entity": "BIN-01102",
+    "cause_ok": false,
+    "entity_ok": false,
+    "onset_ok": true,
+    "evidence_ok": false
+   },
+   {
+    "id": "S-F06-5100",
+    "fault": "F06",
+    "pred": null,
+    "pred_entity": "BIN-00102",
+    "cause_ok": false,
+    "entity_ok": false,
+    "onset_ok": true,
+    "evidence_ok": false
+   },
+   {
+    "id": "S-F06-5101",
+    "fault": "F06",
+    "pred": null,
+    "pred_entity": "MCC-00702",
+    "cause_ok": false,
+    "entity_ok": false,
+    "onset_ok": true,
+    "evidence_ok": false
+   },
+   {
+    "id": "S-F06-5102",
+    "fault": "F06",
+    "pred": null,
+    "pred_entity": "OP-31",
+    "cause_ok": false,
+    "entity_ok": false,
+    "onset_ok": true,
+    "evidence_ok": false
+   },
+   {
+    "id": "S-F06-5103",
+    "fault": "F06",
+    "pred": null,
+    "pred_entity": "BAL-01",
+    "cause_ok": false,
+    "entity_ok": false,
+    "onset_ok": true,
+    "evidence_ok": false
+   },
+   {
+    "id": "S-F06-5104",
+    "fault": "F06",
+    "pred": null,
+    "pred_entity": "PMP-G1",
+    "cause_ok": false,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": false
+   },
+   {
+    "id": "S-F07-6100",
+    "fault": "F07",
+    "pred": null,
+    "pred_entity": "MCC-00702",
+    "cause_ok": false,
+    "entity_ok": false,
+    "onset_ok": true,
+    "evidence_ok": false
+   },
+   {
+    "id": "S-F07-6101",
+    "fault": "F07",
+    "pred": null,
+    "pred_entity": "MCC-00702",
+    "cause_ok": false,
+    "entity_ok": false,
+    "onset_ok": false,
+    "evidence_ok": false
+   },
+   {
+    "id": "S-F07-6102",
+    "fault": "F07",
+    "pred": null,
+    "pred_entity": "BAL-01",
+    "cause_ok": false,
+    "entity_ok": false,
+    "onset_ok": true,
+    "evidence_ok": false
+   },
+   {
+    "id": "S-F07-6103",
+    "fault": "F07",
+    "pred": null,
+    "pred_entity": "LAC-00102",
+    "cause_ok": false,
+    "entity_ok": false,
+    "onset_ok": true,
+    "evidence_ok": false
+   },
+   {
+    "id": "S-F07-6104",
+    "fault": "F07",
+    "pred": null,
+    "pred_entity": "LAC-00902",
+    "cause_ok": false,
+    "entity_ok": false,
+    "onset_ok": true,
+    "evidence_ok": false
+   },
+   {
+    "id": "S-F08-7100",
+    "fault": "F08",
+    "pred": null,
+    "pred_entity": "BIN-00302",
+    "cause_ok": false,
+    "entity_ok": false,
+    "onset_ok": true,
+    "evidence_ok": false
+   },
+   {
+    "id": "S-F08-7101",
+    "fault": "F08",
+    "pred": null,
+    "pred_entity": "MCC-00502",
+    "cause_ok": false,
+    "entity_ok": false,
+    "onset_ok": true,
+    "evidence_ok": false
+   },
+   {
+    "id": "S-F08-7102",
+    "fault": "F08",
+    "pred": null,
+    "pred_entity": "LAC-00302",
+    "cause_ok": false,
+    "entity_ok": false,
+    "onset_ok": true,
+    "evidence_ok": false
+   },
+   {
+    "id": "S-F08-7103",
+    "fault": "F08",
+    "pred": null,
+    "pred_entity": "OP-31",
+    "cause_ok": false,
+    "entity_ok": false,
+    "onset_ok": true,
+    "evidence_ok": false
+   },
+   {
+    "id": "S-F08-7104",
+    "fault": "F08",
+    "pred": null,
+    "pred_entity": "PMP-G1",
+    "cause_ok": false,
+    "entity_ok": false,
+    "onset_ok": true,
+    "evidence_ok": false
+   },
+   {
+    "id": "S-F09-8100",
+    "fault": "F09",
+    "pred": null,
+    "pred_entity": "OP-31",
+    "cause_ok": false,
+    "entity_ok": false,
+    "onset_ok": true,
+    "evidence_ok": false
+   },
+   {
+    "id": "S-F09-8101",
+    "fault": "F09",
+    "pred": null,
+    "pred_entity": "MCC-00502",
+    "cause_ok": false,
+    "entity_ok": false,
+    "onset_ok": true,
+    "evidence_ok": false
+   },
+   {
+    "id": "S-F09-8102",
+    "fault": "F09",
+    "pred": null,
+    "pred_entity": "MCC-00902",
+    "cause_ok": false,
+    "entity_ok": false,
+    "onset_ok": true,
+    "evidence_ok": false
+   },
+   {
+    "id": "S-F09-8103",
+    "fault": "F09",
+    "pred": null,
+    "pred_entity": "PMP-G1",
+    "cause_ok": false,
+    "entity_ok": false,
+    "onset_ok": true,
+    "evidence_ok": false
+   },
+   {
+    "id": "S-F09-8104",
+    "fault": "F09",
+    "pred": null,
+    "pred_entity": "BIN-00902",
+    "cause_ok": false,
+    "entity_ok": false,
+    "onset_ok": true,
+    "evidence_ok": false
+   },
+   {
+    "id": "S-F10-9100",
+    "fault": "F10",
+    "pred": null,
+    "pred_entity": "MCC-01002",
+    "cause_ok": false,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": false
+   },
+   {
+    "id": "S-F10-9101",
+    "fault": "F10",
+    "pred": null,
+    "pred_entity": "MCC-00802",
+    "cause_ok": false,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": false
+   },
+   {
+    "id": "S-F10-9102",
+    "fault": "F10",
+    "pred": null,
+    "pred_entity": "MCC-01002",
+    "cause_ok": false,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": false
+   },
+   {
+    "id": "S-F10-9103",
+    "fault": "F10",
+    "pred": null,
+    "pred_entity": "OP-31",
+    "cause_ok": false,
+    "entity_ok": false,
+    "onset_ok": true,
+    "evidence_ok": false
+   },
+   {
+    "id": "S-F10-9104",
+    "fault": "F10",
+    "pred": null,
+    "pred_entity": "MCC-00802",
+    "cause_ok": false,
+    "entity_ok": true,
+    "onset_ok": true,
+    "evidence_ok": false
+   }
+  ]
+ }
+}

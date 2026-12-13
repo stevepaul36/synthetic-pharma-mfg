@@ -1,0 +1,115 @@
+{
+ "n": 500,
+ "batches_failing": 0,
+ "failures": {},
+ "metrics": {
+  "assay_pct": {
+   "mean": 100.04,
+   "sd": 0.59,
+   "p1": 98.6,
+   "p99": 101.5,
+   "spec": [
+    95.0,
+    105.0
+   ]
+  },
+  "cu_AV": {
+   "mean": 4.85,
+   "sd": 1.16,
+   "p1": 2.6,
+   "p99": 7.9,
+   "spec": [
+    null,
+    15.0
+   ]
+  },
+  "ipc_lod_pct": {
+   "mean": 2.48,
+   "sd": 0.15,
+   "p1": 2.16,
+   "p99": 2.82,
+   "spec": [
+    1.0,
+    3.0
+   ]
+  },
+  "ipc_granule_d50_um": {
+   "mean": 250.48,
+   "sd": 11.51,
+   "p1": 221.99,
+   "p99": 281.0,
+   "spec": [
+    180.0,
+    320.0
+   ]
+  },
+  "ipc_hardness_mean_kp": {
+   "mean": 11.31,
+   "sd": 0.16,
+   "p1": 11.0,
+   "p99": 11.7,
+   "spec": [
+    8.0,
+    16.0
+   ]
+  },
+  "diss_min_pct": {
+   "mean": 96.43,
+   "sd": 1.39,
+   "p1": 93.0,
+   "p99": 99.0,
+   "spec": null
+  },
+  "ipc_weight_outside_5pct": {
+   "mean": 0.0,
+   "sd": 0.0,
+   "p1": 0.0,
+   "p99": 0.0,
+   "spec": [
+    null,
+    0
+   ]
+  },
+  "ipc_coat_gain_pct": {
+   "mean": 3.0,
+   "sd": 0.06,
+   "p1": 2.88,
+   "p99": 3.14,
+   "spec": [
+    2.5,
+    3.5
+   ]
+  },
+  "ipc_visual_defects_pct": {
+   "mean": 0.24,
+   "sd": 0.03,
+   "p1": 0.2,
+   "p99": 0.32,
+   "spec": [
+    null,
+    1.0
+   ]
+  },
+  "exhaust_probe_C": {
+   "mean": 41.95,
+   "sd": 0.61,
+   "p1": 40.5,
+   "p99": 43.3,
+   "spec": null
+  },
+  "pan_exhaust_probe_C": {
+   "mean": 42.01,
+   "sd": 0.5,
+   "p1": 40.8,
+   "p99": 43.1,
+   "spec": null
+  },
+  "blend_time_min": {
+   "mean": 12.0,
+   "sd": 0.0,
+   "p1": 12.0,
+   "p99": 12.0,
+   "spec": null
+  }
+ }
+}
