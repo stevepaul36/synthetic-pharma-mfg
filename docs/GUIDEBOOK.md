@@ -2,6 +2,19 @@
 
 _Living design doc. Update it as each milestone lands._
 
+## 0. Status (December 2026)
+- [x] **M1** Process skeleton: six unit operations, not four (`process.py`)
+- [x] **M2** Parameter-source table with spec / model / assumption labels ([PARAMETERS.md](PARAMETERS.md)); 500/500 fault-free batches pass
+- [x] **M3** World model + 10 faults + distractors (`world.py`, `faults.py`, `campaign.py`)
+- [x] **M4** Document generator: batch records, QC reports, deviations, logbooks, CoAs, training records
+- [x] **M5** RCA benchmark (50 cases) + rule-based (98%) and naive (46%) baselines with bootstrap CIs
+- [x] **M6** Interactive demo ([demo.html](https://synthetic-pharma-mfg.onrender.com/demo.html))
+- [ ] Stretch: LLM investigator agent (local Qwen3 via Ollama), scored between the naive floor and the rule-based ceiling
+- [ ] Stretch: trend-based onset detection (fixes the one rule-based miss)
+- [ ] Stretch: Tennessee Eastman validation of the scoring method
+
+Design change from the plan: documents are plain-text templates rather than Jinja2 (one less dependency); Tennessee Eastman moved to stretch.
+
 ## 1. The project in plain words
 When something goes out of spec in a regulated factory, investigators must find the root cause from batch records, maintenance logs and lab results. AI agents could help, but you can't test them without records where you know the true cause, and real records are confidential. This project builds a simulator that generates realistic manufacturing records from a cause-and-effect model of the process. You can inject a fault (a mis-calibrated scale, a bad raw-material lot, a tired operator) and the simulator keeps the true cause as an answer key, so an agent's investigation can be scored exactly.
 

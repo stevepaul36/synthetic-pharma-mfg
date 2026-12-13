@@ -1,37 +1,65 @@
 # Synthetic Pharmaceutical Manufacturing Simulator for Agent Evaluation
 
-> A causal simulator that writes the batch records a real plant would — with the root cause of every deviation kept as an answer key.
+> A causal simulator of tablet manufacturing that writes the records a real plant would, with the root cause of every deviation kept as a hidden answer key, so an AI investigator can be scored exactly.
 
-**Live page:** https://synthetic-pharma-mfg.onrender.com
-**Guidebook:** [docs/GUIDEBOOK.md](docs/GUIDEBOOK.md)
-**Status:** architecture and plan done; implementation in progress.
+**Live page:** https://synthetic-pharma-mfg.onrender.com · **Interactive demo:** https://synthetic-pharma-mfg.onrender.com/demo.html  
+**Guidebook:** [docs/GUIDEBOOK.md](docs/GUIDEBOOK.md) · **Parameter sources:** [docs/PARAMETERS.md](docs/PARAMETERS.md)  
+**Status:** MVP done (simulator, 10 fault types, 50-case benchmark, two baseline investigators). Next: an LLM investigator agent.
 
-## What this project is
-When something goes out of spec in a regulated factory, investigators must find the root cause from batch records, maintenance logs and lab results. AI agents could help, but you can't test them without records where you know the true cause, and real records are confidential. This project builds a simulator that generates realistic manufacturing records from a cause-and-effect model of the process. You can inject a fault (a mis-calibrated scale, a bad raw-material lot, a tired operator) and the simulator keeps the true cause as an answer key, so an agent's investigation can be scored exactly.
+## Results
 
-## How my version differs from the original
-The original simulated a biologics (cell-culture) process. Mine simulates oral solid-dose tablet manufacturing (dispensing → granulation → drying → compression → coating → release testing), a different and very common process, and validates fault detection on the open Tennessee Eastman chemical-process benchmark.
+| | Result |
+|---|---|
+| Fault-free batches passing every check | **500 / 500** |
+| Faults that raise a deviation | 8 of 10 types in every campaign; coarse API lot 95%, trainee short blend 90% (intermittent by design) |
+| False alarms before fault onset | **0** in 400 campaigns |
+| Rule-based investigator, root cause correct | **98%** (95% CI 94–100%) on 50 cases, citing the proving document |
+| Naive "blame the last change", entity correct | **46%** (95% CI 32–60%) |
 
-## Plan
-Start here: it's pure Python, has no cost and no downloads, and gives a visual demo (pick a fault, watch it propagate) within a week.
+![Root-cause accuracy by fault](results/rca_by_fault.png)
 
-**First deliverable (MVP):** Simulator with 6 unit operations, a parameter-source table, 10 fault types, generated documents and a scored rule-based RCA baseline, plus an interactive page.
+**How to read this.** I wrote the rule-based investigator knowing how the simulator works, so its 98% shows the cases are *solvable from the documents alone*. It is a ceiling, not a claim about AI. The naive investigator is the floor: the distractors (an overdue but accurate instrument, an in-spec lot change, a supervised trainee) are designed to catch "the last thing that changed". An LLM agent will be scored between the two.
 
-## Repository layout
+**Known failure mode.** In one case the press drifted before the first deviation, so the investigator's "normal" baseline was already contaminated and it found no cause. Real investigations hit the same problem; trend-based onset detection is a planned improvement.
+
+## What is simulated
+
 ```
-docs/GUIDEBOOK.md   architecture, data, evaluation plan, milestones
-site/index.html     project page served on Render (static)
-src/                implementation (added milestone by milestone)
-experiments/        configs and run scripts
-results/            outputs, tables and figures
-render.yaml         Render static-site blueprint
+dispense -> blend -> wet granulate -> fluid-bed dry -> compress -> film coat -> QC release
 ```
 
-## Quick start
+- **Physics:** published model forms (Lewis drying, Heckel compaction, Ryshkewitch-Duckworth strength, Fell-Newton breaking force, Weibull dissolution) with assumed coefficients.
+- **Release tests:** assay, USP <905> content uniformity (acceptance value, L1), USP <711> dissolution stage S1, USP <1216> friability, plus in-process checks.
+- **World model:** six instruments with hidden bias and calibration records, material lots with certificates of analysis, operators with training records.
+- **Ten faults** across equipment, materials and people; each changes the world, never the results directly.
+- **Documents per case:** batch records, QC reports, deviation reports, equipment logbooks, CoAs, training records. The answer key is kept separately.
+
+Every number is labelled in [docs/PARAMETERS.md](docs/PARAMETERS.md) as a USP spec, a published model form, or my own assumption.
+
+## Reproduce
+
 ```bash
-python -m venv .venv && . .venv/bin/activate   # Windows: .venv\Scripts\activate
-pip install -e .
+python -m venv .venv && . .venv/bin/activate    # Windows: .venv\Scripts\activate
+pip install -e ".[dev]"
+pytest -q                     # 5 tests
+python -m experiments.run     # writes results/, docs/PARAMETERS.md, site/data.json
+```
+
+Runs in about a minute on a laptop; no API keys, no downloads.
+
+## Layout
+```
+src/synthetic_pharma_mfg/
+  params.py        parameters + honest source labels
+  world.py         equipment, lots, operators (hidden truth vs records)
+  process.py       six unit operations + QC release + spec checks
+  faults.py        fault library
+  campaign.py      10-batch scenarios, distractors, documents, answer key
+  investigator.py  rule-based and naive investigators (documents only)
+  benchmark.py     scenario set, scoring, bootstrap CIs
+experiments/run.py reproduce everything
+site/              project page + interactive demo (Render static site)
 ```
 
 ## Attribution
-Independent project by Allwin Steve Paul J on different open data. Inspired by the public abstract of University of Toronto MScAC project 1513 (partner: Katalyze AI). Not affiliated with or endorsed by Katalyze AI or the original project team.
+Independent project by Allwin Steve Paul J. Inspired by the public abstract of University of Toronto MScAC project 1513 (partner: Katalyze AI), which simulated a biologics process; this project simulates oral solid-dose tablets and shares no data, code or results with it. Not affiliated with or endorsed by Katalyze AI.

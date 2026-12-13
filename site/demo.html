@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Investigate a deviation · Synthetic tablet plant</title>
+<meta name="description" content="Pick an injected fault, follow it through ten batches of simulated tablet manufacturing, read the plant's records and compare two investigators with the hidden answer key.">
+<style>
+:root{--ink:#1b1d22;--muted:#5d6470;--line:#e3e5ea;--bg:#fbfbf9;--accent:#1f5fbf;--soft:#eaf1fb;--bad:#c0392b;--badsoft:#fdecea;--ok:#1e7d4f}
+*{box-sizing:border-box}body{margin:0;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line);background:#fff}header .wrap{display:flex;justify-content:space-between;align-items:center;height:54px}
+header b{font-weight:650}header nav a{margin-left:18px;color:var(--muted);font-size:14px}
+h1{font-size:30px;margin:28px 0 6px;letter-spacing:-.02em}.lede{color:#383c44;max-width:760px;margin:0 0 18px}
+h2{font-size:17px;margin:0 0 10px}
+.faults{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 18px}
+.faults button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer;color:var(--ink)}
+.faults button:hover{border-color:#b9c3d3}.faults button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+select{font:inherit;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.chartbox{position:relative}svg text{font-size:11px;fill:var(--muted)}
+.legend{font-size:12px;color:var(--muted);margin-top:4px}
+.doclist{display:flex;flex-wrap:wrap;gap:5px;max-height:132px;overflow:auto;margin-bottom:10px}
+.doclist button{font:12px ui-monospace,SFMono-Regular,Consolas,monospace;border:1px solid var(--line);background:#fff;border-radius:6px;padding:3px 7px;cursor:pointer}
+.doclist button.dev{border-color:#efb3ab;background:var(--badsoft)}.doclist button.on{background:var(--soft);border-color:var(--accent)}
+pre.doc{background:#f6f7f9;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:12px;line-height:1.45;white-space:pre-wrap;max-height:280px;overflow:auto;margin:0}
+.verdict{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.verdict div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px}
+.verdict .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.reveal{margin-top:12px;font:inherit;font-weight:600;padding:8px 14px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+.answer{margin-top:12px;border-radius:10px;padding:12px 14px;background:var(--soft);font-size:14px;display:none}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;margin-left:6px}
+.tag.ok{background:#e3f4ea;color:var(--ok)}.tag.no{background:var(--badsoft);color:var(--bad)}
+.stats{display:flex;gap:14px;flex-wrap:wrap;margin:6px 0 18px}.stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.stat .v{font-size:22px;font-weight:650;font-variant-numeric:tabular-nums}.stat .l{font-size:12px;color:var(--muted)}
+.hint{font-size:13px;color:var(--muted)}
+footer{font-size:12px;color:var(--muted);border-top:1px solid var(--line);margin-top:28px;padding:16px 0 40px}
+</style></head><body>
+<header><div class="wrap"><b>Synthetic tablet plant · RCA demo</b><nav><a href="index.html">Project</a><a href="https://github.com/stevepaul36/synthetic-pharma-mfg">Code</a><a href="https://allwin-portfolio.onrender.com">Portfolio</a></nav></div></header>
+<main class="wrap">
+<h1>Investigate a deviation</h1>
+<p class="lede">Each case is ten batches of a simulated film-coated tablet. One fault is injected partway through, along with harmless distractors (an overdue calibration that is still accurate, an in-spec lot change, a supervised trainee). Pick a fault, follow the trend, read the plant's records, then see whether the investigators found the cause the simulator kept hidden.</p>
+<div class="stats" id="stats"></div>
+<div class="faults" id="faults" role="group" aria-label="Injected fault"></div>
+<div class="grid">
+ <section class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+   <h2 style="margin:0">Batch trend</h2>
+   <label class="hint">Metric <select id="metric"></select></label>
+  </div>
+  <div class="chartbox"><svg id="chart" viewBox="0 0 640 260" width="100%" role="img" aria-label="Metric by batch"></svg></div>
+  <div class="legend">Grey band: specification. Red points: batch raised a deviation. Dashed line: first deviation (what an investigator can see).</div>
+  <p class="hint" id="desc" style="margin:10px 0 0"></p>
+ </section>
+ <section class="card">
+  <h2>Plant records</h2>
+  <div class="doclist" id="docs"></div>
+  <pre class="doc" id="doc">Choose a document.</pre>
+  <div class="verdict">
+   <div><div class="k">Rule-based investigator</div><div id="rb"></div></div>
+   <div><div class="k">Naive: blame the last change</div><div id="nv"></div></div>
+  </div>
+  <button class="reveal" id="reveal">Reveal the answer key</button>
+  <div class="answer" id="answer"></div>
+ </section>
+</div>
+<footer>Simulated data only. Parameters are labelled as USP specs, published model forms, or my own assumptions in <a href="https://github.com/stevepaul36/synthetic-pharma-mfg/blob/main/docs/PARAMETERS.md">PARAMETERS.md</a>. Independent project inspired by a public University of Toronto MScAC abstract; not affiliated with any company.</footer>
+</main>
+<script>
+const LABELS={assay_pct:"Assay (% label claim)",cu_AV:"Content uniformity AV",ipc_lod_pct:"Granule LOD (%)",exhaust_probe_C:"Dryer exhaust probe (C)",
+ ipc_granule_d50_um:"Granule d50 (um)",ipc_hardness_mean_kp:"Hardness (kp)",diss_min_pct:"Lowest dissolution at 30 min (%)",
+ ipc_weight_outside_5pct:"Tablets outside +-5% weight",ipc_coat_gain_pct:"Coat weight gain (%)",ipc_visual_defects_pct:"Coating defects (%)",
+ pan_exhaust_probe_C:"Coating pan exhaust (C)",blend_time_min:"Blend time (min)"};
+const DEFAULT_METRIC={F01:"assay_pct",F02:"assay_pct",F03:"cu_AV",F04:"cu_AV",F05:"ipc_lod_pct",F06:"ipc_granule_d50_um",F07:"ipc_hardness_mean_kp",F08:"ipc_weight_outside_5pct",F09:"ipc_coat_gain_pct",F10:"ipc_lod_pct"};
+const SPEC_EXTRA={diss_min_pct:[85,null]};
+let D,cur,metric;
+const $=id=>document.getElementById(id);
+const pct=x=>Math.round(x*100)+"%";
+fetch("data.json").then(r=>r.json()).then(d=>{D=d;init()});
+function init(){
+ const s=D.summary;
+ $("stats").innerHTML=[["Rule-based: root cause correct",pct(s.rule_based.cause_ok[0])+` <span class="hint">(95% CI ${pct(s.rule_based.cause_ok[1])}–${pct(s.rule_based.cause_ok[2])})</span>`],
+  ["Naive: right entity",pct(s.naive.entity_ok[0])+` <span class="hint">(${pct(s.naive.entity_ok[1])}–${pct(s.naive.entity_ok[2])})</span>`],
+  ["Benchmark cases",D.n_scenarios],["Fault types",Object.keys(D.examples).length]]
+  .map(([l,v])=>`<div class="stat"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("");
+ Object.keys(LABELS).forEach(k=>{const o=document.createElement("option");o.value=k;o.textContent=LABELS[k];$("metric").appendChild(o)});
+ $("metric").onchange=e=>{metric=e.target.value;draw()};
+ Object.values(D.examples).forEach(ex=>{const b=document.createElement("button");b.textContent=ex.fault+" · "+ex.name;b.onclick=()=>pick(ex.fault);b.dataset.f=ex.fault;$("faults").appendChild(b)});
+ $("reveal").onclick=()=>{$("answer").style.display="block"};
+ pick("F05");
+}
+function pick(f){
+ cur=D.examples[f];metric=DEFAULT_METRIC[f];$("metric").value=metric;
+ document.querySelectorAll("#faults button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===f));
+ $("desc").textContent="Hidden fault: "+cur.description;
+ const docs=$("docs");docs.innerHTML="";
+ Object.keys(cur.documents).sort().forEach(k=>{const b=document.createElement("button");b.textContent=k;if(cur.documents[k].type==="deviation")b.className="dev";
+  b.onclick=()=>{document.querySelectorAll("#docs button").forEach(x=>x.classList.remove("on"));b.classList.add("on");$("doc").textContent=cur.documents[k].text};docs.appendChild(b)});
+ const firstDev=Object.keys(cur.documents).filter(k=>k.startsWith("DEV")).sort()[0];
+ $("doc").textContent=firstDev?cur.documents[firstDev].text:"No deviation.";
+ const a=cur.answer,rb=cur.rule_based,nv=cur.naive;
+ const tag=ok=>ok?'<span class="tag ok">correct</span>':'<span class="tag no">wrong</span>';
+ $("rb").innerHTML=rb.fault?`<b>${D.examples[rb.fault]?D.examples[rb.fault].name:rb.fault}</b> at ${rb.entity}${tag(rb.entity===a.entity)}<div class="hint">Evidence: ${rb.evidence.join(", ")}<br>Ranked: ${rb.ranked.map(r=>r[0]+" ("+r[1]+")").join(", ")}</div>`:"No conclusion"+tag(false);
+ $("nv").innerHTML=nv.entity?`Blames <b>${nv.entity}</b>${tag(nv.entity===a.entity)}<div class="hint">Most recent change before the first deviation.</div>`:"No conclusion";
+ $("answer").style.display="none";
+ $("answer").innerHTML=`<b>${a.fault} · ${a.name}</b> at <b>${a.entity}</b>, starting batch ${a.onset_batch}.<div class="hint" style="margin-top:6px">Distractors in this case: ${cur.distractors.join("; ")||"none"}.</div>`;
+ draw();
+}
+function draw(){
+ const svg=$("chart"),W=640,H=260,L=52,R=14,T=14,B=34;
+ const bs=cur.batches,vals=bs.map(b=>b[metric]);
+ const spec=(D.specs[metric]||SPEC_EXTRA[metric]||[null,null]);
+ let lo=Math.min(...vals),hi=Math.max(...vals);
+ if(spec[0]!=null)lo=Math.min(lo,spec[0]);if(spec[1]!=null)hi=Math.max(hi,spec[1]);
+ const pad=(hi-lo)*0.12||1;lo-=pad;hi+=pad;
+ const x=i=>L+(W-L-R)*i/(bs.length-1),y=v=>T+(H-T-B)*(1-(v-lo)/(hi-lo));
+ let s="";
+ const sLo=spec[0]!=null?spec[0]:lo,sHi=spec[1]!=null?spec[1]:hi;
+ if(spec[0]!=null||spec[1]!=null)s+=`<rect x="${L}" y="${y(sHi)}" width="${W-L-R}" height="${y(sLo)-y(sHi)}" fill="#eef0f3"/>`;
+ for(let i=0;i<=4;i++){const v=lo+(hi-lo)*i/4;s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="#e3e5ea"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${+v.toFixed(v>100?0:1)}</text>`}
+ const fd=bs.findIndex(b=>b.failed_tests.length);
+ if(fd>=0)s+=`<line x1="${x(fd)}" x2="${x(fd)}" y1="${T}" y2="${H-B}" stroke="#c0392b" stroke-dasharray="4 4"/>`;
+ s+=`<polyline fill="none" stroke="#1f5fbf" stroke-width="2" points="${bs.map((b,i)=>x(i)+","+y(b[metric])).join(" ")}"/>`;
+ bs.forEach((b,i)=>{const bad=b.failed_tests.length>0;s+=`<circle cx="${x(i)}" cy="${y(b[metric])}" r="${bad?5:4}" fill="${bad?"#c0392b":"#1f5fbf"}"><title>${b.batch} · ${LABELS[metric]}: ${b[metric]}${bad?" · failed: "+b.failed_tests.join(", "):""} · operator ${b.operator}</title></circle><text x="${x(i)}" y="${H-B+16}" text-anchor="middle">${i+1}</text>`});
+ s+=`<text x="${(L+W-R)/2}" y="${H-2}" text-anchor="middle">Batch</text>`;
+ svg.innerHTML=s;
+}
+</script>
+</body></html>
