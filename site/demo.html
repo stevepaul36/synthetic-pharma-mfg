@@ -39,9 +39,9 @@ footer{font-size:12px;color:var(--muted);border-top:1px solid var(--line);margin
 <header><div class="wrap"><b>Synthetic tablet plant · RCA demo</b><nav><a href="index.html">Project</a><a href="https://github.com/stevepaul36/synthetic-pharma-mfg">Code</a><a href="https://allwin-portfolio.onrender.com">Portfolio</a></nav></div></header>
 <main class="wrap">
 <h1>Investigate a deviation</h1>
-<p class="lede">Each case is ten batches of a simulated film-coated tablet. One fault is injected partway through, along with harmless distractors (an overdue calibration that is still accurate, an in-spec lot change, a supervised trainee). Pick a fault, follow the trend, read the plant's records, then see whether the investigators found the cause the simulator kept hidden.</p>
+<p class="lede">Each case is ten batches of a simulated film-coated tablet. One fault is injected partway through, along with harmless distractors (an overdue calibration that is still accurate, an in-spec lot change, a supervised trainee). Pick a case, follow the trend, read the plant's records and form your own hypothesis. Then see what the two investigators concluded and reveal the cause the simulator kept hidden.</p>
 <div class="stats" id="stats"></div>
-<div class="faults" id="faults" role="group" aria-label="Injected fault"></div>
+<div class="faults" id="faults" role="group" aria-label="Case"></div>
 <div class="grid">
  <section class="card">
   <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
@@ -56,11 +56,11 @@ footer{font-size:12px;color:var(--muted);border-top:1px solid var(--line);margin
   <h2>Plant records</h2>
   <div class="doclist" id="docs"></div>
   <pre class="doc" id="doc">Choose a document.</pre>
-  <div class="verdict">
+  <div class="verdict" id="verdicts" style="display:none">
    <div><div class="k">Rule-based investigator</div><div id="rb"></div></div>
    <div><div class="k">Naive: blame the last change</div><div id="nv"></div></div>
   </div>
-  <button class="reveal" id="reveal">Reveal the answer key</button>
+  <button class="reveal" id="reveal">Show the investigators and the answer</button>
   <div class="answer" id="answer"></div>
  </section>
 </div>
@@ -73,6 +73,8 @@ const LABELS={assay_pct:"Assay (% label claim)",cu_AV:"Content uniformity AV",ip
  pan_exhaust_probe_C:"Coating pan exhaust (C)",blend_time_min:"Blend time (min)"};
 const DEFAULT_METRIC={F01:"assay_pct",F02:"assay_pct",F03:"cu_AV",F04:"cu_AV",F05:"ipc_lod_pct",F06:"ipc_granule_d50_um",F07:"ipc_hardness_mean_kp",F08:"ipc_weight_outside_5pct",F09:"ipc_coat_gain_pct",F10:"ipc_lod_pct"};
 const SPEC_EXTRA={diss_min_pct:[85,null]};
+const ORDER=["F05","F03","F09","F02","F07","F10","F04","F01","F08","F06"];  // fixed shuffle so case numbers do not give the fault away
+const TEST_METRIC={assay_pct:"assay_pct",cu_AV:"cu_AV",ipc_lod_pct:"ipc_lod_pct",ipc_hardness_mean_kp:"ipc_hardness_mean_kp",ipc_friability_pct:"ipc_hardness_mean_kp",ipc_coat_gain_pct:"ipc_coat_gain_pct",ipc_granule_d50_um:"ipc_granule_d50_um",ipc_weight_outside_5pct:"ipc_weight_outside_5pct",ipc_visual_defects_pct:"ipc_visual_defects_pct",dissolution_S1:"diss_min_pct"};
 let D,cur,metric;
 const $=id=>document.getElementById(id);
 const pct=x=>Math.round(x*100)+"%";
@@ -85,14 +87,14 @@ function init(){
   .map(([l,v])=>`<div class="stat"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("");
  Object.keys(LABELS).forEach(k=>{const o=document.createElement("option");o.value=k;o.textContent=LABELS[k];$("metric").appendChild(o)});
  $("metric").onchange=e=>{metric=e.target.value;draw()};
- Object.values(D.examples).forEach(ex=>{const b=document.createElement("button");b.textContent=ex.fault+" · "+ex.name;b.onclick=()=>pick(ex.fault);b.dataset.f=ex.fault;$("faults").appendChild(b)});
- $("reveal").onclick=()=>{$("answer").style.display="block"};
- pick("F05");
+ ORDER.forEach((f,i)=>{const b=document.createElement("button");b.textContent="Case "+String(i+1).padStart(2,"0");b.onclick=()=>pick(f);b.dataset.f=f;$("faults").appendChild(b)});
+ $("reveal").onclick=()=>{$("answer").style.display="block";$("verdicts").style.display="grid";$("reveal").style.display="none"};
+ pick(ORDER[0]);
 }
 function pick(f){
- cur=D.examples[f];metric=DEFAULT_METRIC[f];$("metric").value=metric;
+ cur=D.examples[f];const fb=cur.batches.find(b=>b.failed_tests.length);metric=fb?TEST_METRIC[fb.failed_tests[0]]:"assay_pct";$("metric").value=metric;
  document.querySelectorAll("#faults button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===f));
- $("desc").textContent="Hidden fault: "+cur.description;
+ $("desc").textContent=fb?("First deviation: batch "+(cur.batches.indexOf(fb)+1)+" failed "+fb.failed_tests.join(", ")+". The chart opens on that test; switch metrics to look for causes."):"";
  const docs=$("docs");docs.innerHTML="";
  Object.keys(cur.documents).sort().forEach(k=>{const b=document.createElement("button");b.textContent=k;if(cur.documents[k].type==="deviation")b.className="dev";
   b.onclick=()=>{document.querySelectorAll("#docs button").forEach(x=>x.classList.remove("on"));b.classList.add("on");$("doc").textContent=cur.documents[k].text};docs.appendChild(b)});
@@ -102,8 +104,8 @@ function pick(f){
  const tag=ok=>ok?'<span class="tag ok">correct</span>':'<span class="tag no">wrong</span>';
  $("rb").innerHTML=rb.fault?`<b>${D.examples[rb.fault]?D.examples[rb.fault].name:rb.fault}</b> at ${rb.entity}${tag(rb.entity===a.entity)}<div class="hint">Evidence: ${rb.evidence.join(", ")}<br>Ranked: ${rb.ranked.map(r=>r[0]+" ("+r[1]+")").join(", ")}</div>`:"No conclusion"+tag(false);
  $("nv").innerHTML=nv.entity?`Blames <b>${nv.entity}</b>${tag(nv.entity===a.entity)}<div class="hint">Most recent change before the first deviation.</div>`:"No conclusion";
- $("answer").style.display="none";
- $("answer").innerHTML=`<b>${a.fault} · ${a.name}</b> at <b>${a.entity}</b>, starting batch ${a.onset_batch}.<div class="hint" style="margin-top:6px">Distractors in this case: ${cur.distractors.join("; ")||"none"}.</div>`;
+ $("answer").style.display="none";$("verdicts").style.display="none";$("reveal").style.display="inline-block";
+ $("answer").innerHTML=`<b>${a.fault} · ${a.name}</b> at <b>${a.entity}</b>, starting batch ${a.onset_batch}.<div style="margin-top:6px">${cur.description}</div><div class="hint" style="margin-top:6px">Distractors in this case: ${cur.distractors.join("; ")||"none"}.</div>`;
  draw();
 }
 function draw(){
